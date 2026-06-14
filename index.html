@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Placement Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --deep-blue: #0f1b4c;
+            --medium-blue: #1a2d6d;
+            --light-blue: #2a3f8f;
+            --gold: #f5a623;
+            --gold-hover: #e6951a;
+            --gold-light: #fff3d6;
+            --white: #ffffff;
+            --off-white: #f8f9fc;
+            --gray: #8892b0;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 4px 24px rgba(15, 27, 76, 0.08);
+            --card-shadow-hover: 0 8px 40px rgba(15, 27, 76, 0.14);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--off-white);
+            color: var(--deep-blue);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .arabic-text {
+            font-family: 'Tajawal', sans-serif;
+            direction: rtl;
+            text-align: right;
+        }
+
+        /* ---- Welcome Screen ---- */
+        #welcome-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(160deg, var(--deep-blue) 0%, var(--medium-blue) 50%, var(--light-blue) 100%);
+            padding: 20px;
+        }
+
+        .welcome-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 50px 40px;
+            max-width: 560px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            animation: fadeUp 0.8s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-icon {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, var(--gold), #f7c948);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 36px;
+            box-shadow: 0 8px 24px rgba(245, 166, 35, 0.35);
+        }
+
+        .welcome-card h1 {
+            font-size: 28px; font-weight: 800;
+            color: var(--deep-blue); margin-bottom: 8px;
+        }
+
+        .welcome-card p {
+            color: var(--gray); font-size: 15px; margin-bottom: 32px; line-height: 1.7;
+        }
+
+        .welcome-card input {
+            width: 100%; padding: 16px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 14px; font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            margin-bottom: 24px;
+            outline: none;
+        }
+
+        .welcome-card input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.15);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #f7c948);
+            color: var(--deep-blue); border: none;
+            padding: 16px 48px; border-radius: 14px;
+            font-size: 17px; font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(245, 166, 35, 0.4);
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(245, 166, 35, 0.5);
+        }
+
+        .btn-gold:active { transform: translateY(0); }
+
+        /* ---- Quiz Screen ---- */
+        #quiz-screen { display: none; min-height: 100vh; padding: 30px 16px 60px; }
+
+        .quiz-header {
+            max-width: 800px; margin: 0 auto 28px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px;
+        }
+
+        .quiz-header-left h2 {
+            font-size: 22px; font-weight: 700; color: var(--deep-blue);
+        }
+
+        .quiz-header-left span {
+            font-size: 13px; color: var(--gray); font-weight: 400;
+        }
+
+        .progress-container {
+            max-width: 800px; margin: 0 auto 32px;
+        }
+
+        .progress-bar-bg {
+            height: 10px; background: var(--light-gray);
+            border-radius: 10px; overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%; background: linear-gradient(90deg, var(--gold), #f7c948);
+            border-radius: 10px; transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-size: 13px; color: var(--gray); margin-top: 8px;
+            text-align: right; font-weight: 500;
+        }
+
+        .questions-grid {
+            max-width: 800px; margin: 0 auto;
+            display: flex; flex-direction: column; gap: 20px;
+        }
+
+        .question-card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+        }
+
+        .question-card:hover {
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .question-card.answered {
+            border-left-color: var(--gold);
+        }
+
+        .question-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+
+        .badge-a1 { background: #e8f5e9; color: #2e7d32; }
+        .badge-a2 { background: #e3f2fd; color: #1565c0; }
+        .badge-b1 { background: #fff3e0; color: #e65100; }
+        .badge-b2 { background: #fce4ec; color: #c62828; }
+        .badge-c1 { background: #ede7f6; color: #4527a0; }
+
+        .question-number {
+            font-size: 13px; font-weight: 600;
+            color: var(--gray); margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 16px; font-weight: 600;
+            color: var(--deep-blue); margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .options-list {
+            display: flex; flex-direction: column; gap: 10px;
+        }
+
+        .option-item {
+            position: relative;
+        }
+
+        .option-item input[type="radio"] {
+            position: absolute; opacity: 0; width: 0; height: 0;
+        }
+
+        .option-label {
+            display: flex; align-items: center; gap: 14px;
+            padding: 14px 18px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--deep-blue);
+        }
+
+        .option-label:hover {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+
+        .option-item input:checked + .option-label {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(245,166,35,0.08), rgba(247,201,72,0.06));
+            box-shadow: 0 2px 12px rgba(245, 166, 35, 0.15);
+        }
+
+        .radio-circle {
+            width: 22px; height: 22px; min-width: 22px;
+            border: 2px solid var(--light-gray);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .option-item input:checked + .option-label .radio-circle {
+            border-color: var(--gold);
+            background: var(--gold);
+        }
+
+        .radio-circle::after {
+            content: '';
+            width: 8px; height: 8px;
+            background: var(--white);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .option-item input:checked + .option-label .radio-circle::after {
+            opacity: 1;
+        }
+
+        .letter-circle {
+            width: 28px; height: 28px; min-width: 28px;
+            background: var(--off-white);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700;
+            color: var(--gray);
+            transition: all 0.25s ease;
+        }
+
+        .option-item input:checked + .option-label .letter-circle {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .nav-buttons {
+            max-width: 800px; margin: 36px auto 0;
+            display: flex; justify-content: space-between; gap: 12px;
+        }
+
+        .btn-nav {
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--light-gray);
+            background: var(--white);
+            color: var(--deep-blue);
+        }
+
+        .btn-nav:hover {
+            border-color: var(--deep-blue);
+            background: var(--deep-blue);
+            color: var(--white);
+        }
+
+        .btn-submit {
+            padding: 14px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), #f7c948);
+            color: var(--deep-blue);
+            box-shadow: 0 6px 20px rgba(245, 166, 35, 0.35);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(245, 166, 35, 0.5);
+        }
+
+        /* ---- Page dots ---- */
+        .page-dots {
+            display: flex; justify-content: center; gap: 8px;
+            margin: 24px auto 0; max-width: 800px;
+        }
+
+        .page-dot {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            border: none; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .page-dot.active {
+            background: var(--gold);
+            width: 32px;
+            border-radius: 6px;
+        }
+
+        .page-dot.completed {
+            background: var(--medium-blue);
+        }
+
+        /* ---- Results Screen ---- */
+        #results-screen {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(160deg, var(--deep-blue) 0%, var(--medium-blue) 50%, var(--light-blue) 100%);
+            padding: 40px 16px 60px;
+        }
+
+        .results-container {
+            max-width: 720px;
+            margin: 0 auto;
+            animation: fadeUp 0.8s ease;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .results-name {
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 24px;
+        }
+
+        .results-name strong {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 26px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .score-circle {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #f7c948);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 12px 48px rgba(245, 166, 35, 0.4);
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px dashed rgba(245, 166, 35, 0.4);
+        }
+
+        .score-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--deep-blue);
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(15, 27, 76, 0.6);
+            margin-top: 4px;
+        }
+
+        .score-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(15, 27, 76, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .advice-section {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px 32px;
+            margin-top: 36px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        .advice-title {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--deep-blue);
+            text-align: center;
+            margin-bottom: 32px;
+            position: relative;
+            padding-bottom: 16px;
+        }
+
+        .advice-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 60px; height: 4px;
+            background: linear-gradient(90deg, var(--gold), #f7c948);
+            border-radius: 2px;
+        }
+
+        .advice-item {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .advice-item:last-child { border-bottom: none; }
+
+        .advice-item-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .advice-num {
+            width: 36px; height: 36px;
+            min-width: 36px;
+            background: var(--off-white);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700;
+            color: var(--deep-blue);
+        }
+
+        .advice-item-text {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            color: #374151;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .results-footer-note {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 600px) {
+            .welcome-card { padding: 36px 24px; }
+            .welcome-card h1 { font-size: 22px; }
+            .question-card { padding: 20px; }
+            .question-text { font-size: 15px; }
+            .option-label { padding: 12px 14px; font-size: 14px; }
+            .score-circle { width: 160px; height: 160px; }
+            .score-number { font-size: 38px; }
+            .advice-section { padding: 28px 20px; }
+            .advice-title { font-size: 22px; }
+            .nav-buttons { flex-direction: column; }
+            .btn-nav, .btn-submit { width: 100%; text-align: center; justify-content: center; }
+        }
+
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(15, 27, 76, 0.85);
+            z-index: 999;
+            align-items: center; justify-content: center;
+            flex-direction: column; gap: 16px;
+        }
+
+        .loading-overlay.show { display: flex; }
+
+        .spinner {
+            width: 48px; height: 48px;
+            border: 4px solid rgba(245, 166, 35, 0.2);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .loading-text {
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Confirm modal */
+        .confirm-modal {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(15, 27, 76, 0.7);
+            z-index: 1000;
+            align-items: center; justify-content: center;
+            padding: 20px;
+        }
+
+        .confirm-modal.show { display: flex; }
+
+        .confirm-box {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 36px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeUp 0.4s ease;
+        }
+
+        .confirm-box h3 {
+            font-size: 20px; font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .confirm-box p {
+            font-size: 14px; color: var(--gray);
+            margin-bottom: 24px; line-height: 1.6;
+        }
+
+        .confirm-buttons {
+            display: flex; gap: 12px; justify-content: center;
+        }
+
+        .confirm-buttons button {
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel {
+            background: var(--off-white);
+            border: 2px solid var(--light-gray);
+            color: var(--deep-blue);
+        }
+
+        .btn-cancel:hover {
+            border-color: var(--deep-blue);
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, var(--gold), #f7c948);
+            border: none;
+            color: var(--deep-blue);
+            box-shadow: 0 4px 12px rgba(245, 166, 35, 0.3);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-1px);
+        }
+
+        .answered-count {
+            font-size: 14px;
+            color: var(--gold);
+            font-weight: 600;
+            background: var(--deep-blue);
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Welcome Screen -->
+<div id="welcome-screen">
+    <div class="welcome-card">
+        <div class="welcome-icon">✎</div>
+        <h1>English Placement Test</h1>
+        <p>Discover your English proficiency with our comprehensive 60-question assessment. Your progress is saved automatically — feel free to take your time.</p>
+        <input type="text" id="student-name" placeholder="Enter your full name..." autocomplete="off">
+        <br>
+        <button class="btn-gold" onclick="startQuiz()">
+            Begin Assessment
+            <span>→</span>
+        </button>
+    </div>
+</div>
+
+<!-- Quiz Screen -->
+<div id="quiz-screen">
+    <div class="quiz-header">
+        <div class="quiz-header-left">
+            <h2>English Placement Test</h2>
+            <span>Answer all questions to the best of your ability</span>
+        </div>
+        <div class="answered-count" id="answered-count">0 / 60 answered</div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 16.66%"></div>
+        </div>
+        <div class="progress-text" id="progress-text">Page 1 of 6</div>
+    </div>
+
+    <div class="questions-grid" id="questions-container"></div>
+
+    <div class="page-dots" id="page-dots"></div>
+
+    <div class="nav-buttons" id="nav-buttons">
+        <button class="btn-nav" id="prev-btn" onclick="prevPage()">← Previous</button>
+        <button class="btn-submit" id="next-btn" onclick="nextPage()">Next →</button>
+        <button class="btn-submit" id="submit-btn" onclick="showConfirm()" style="display:none;">Submit Test ✓</button>
+    </div>
+</div>
+
+<!-- Results Screen -->
+<div id="results-screen">
+    <div class="results-container">
+        <div class="results-header">
+            <div class="results-name">
+                Student Name:
+                <strong id="result-name"></strong>
+            </div>
+            <div class="score-circle">
+                <div class="score-label">Score</div>
+                <div class="score-number" id="result-score">0</div>
+                <div class="score-total">/ 600</div>
+            </div>
+        </div>
+
+        <div class="advice-section">
+            <div class="advice-title">نصائح وخطة تطوير مخصصة لك</div>
+            <div id="advice-container"></div>
+        </div>
+
+        <div class="results-footer-note">
+            Thank you for taking the English Placement Test.
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Analyzing your results...</div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="confirm-modal" id="confirm-modal">
+    <div class="confirm-box">
+        <h3>Submit Your Test?</h3>
+        <p id="confirm-text">You have answered 0 out of 60 questions. Are you sure you want to submit? This action cannot be undone.</p>
+        <div class="confirm-buttons">
+            <button class="btn-cancel" onclick="hideConfirm()">Go Back</button>
+            <button class="btn-confirm" onclick="submitQuiz()">Submit</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===================== ALL 60 QUESTIONS =====================
+const questions = [
+    // ---- A1 QUESTIONS (1-12) ----
+    {
+        id: 1, level: "A1",
+        question: "She ___ a student.",
+        options: ["am", "is", "are", "be"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة قواعد فعل الكينونة (be verb) مع الضمائر المختلفة، والتركيز على استخدام 'is' مع ضمائر المفرد الغائب مثل he و she و it."
+    },
+    {
+        id: 2, level: "A1",
+        question: "I ___ from Egypt.",
+        options: ["is", "am", "are", "was"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بالتدرب على استخدام 'am' مع الضمير 'I' في الجمل البسيطة، ومراجعة تصريفات فعل الكينونة في الزمن الحاضر."
+    },
+    {
+        id: 3, level: "A1",
+        question: "What is ___ name? — It's Ahmed.",
+        options: ["you", "your", "he", "she"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة ضمائر الملكية (possessive adjectives) مثل my و your و his و her وكيفية استخدامها قبل الأسماء."
+    },
+    {
+        id: 4, level: "A1",
+        question: "There ___ two books on the table.",
+        options: ["is", "am", "are", "was"],
+        correctAnswerIndex: 2,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة 'there is / there are' والتمييز بين استخدامها مع المفرد والجمع."
+    },
+    {
+        id: 5, level: "A1",
+        question: "He ___ football every weekend.",
+        options: ["play", "plays", "playing", "played"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة زمن المضارع البسيط (Present Simple) وإضافة 's' أو 'es' للفعل مع الفاعل المفرد الغائب."
+    },
+    {
+        id: 6, level: "A1",
+        question: "I don't ___ coffee in the morning.",
+        options: ["drinks", "drinking", "drink", "to drink"],
+        correctAnswerIndex: 2,
+        pedagogicalTip: "يُنصح بمراجعة تكوين النفي في المضارع البسيط باستخدام 'don't / doesn't' يليهما الفعل في المصدر بدون أي إضافات."
+    },
+    {
+        id: 7, level: "A1",
+        question: "___ you like some tea?",
+        options: ["Do", "Would", "Are", "Have"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة استخدام 'Would you like...' كصيغة مهذبة لتقديم العروض والطلبات في اللغة الإنجليزية."
+    },
+    {
+        id: 8, level: "A1",
+        question: "The cat is ___ the chair.",
+        options: ["in", "under", "at", "to"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة حروف الجر الأساسية للمكان (prepositions of place) مثل in و on و under و next to مع أمثلة تطبيقية."
+    },
+    {
+        id: 9, level: "A1",
+        question: "She ___ to school every day.",
+        options: ["go", "goes", "going", "gone"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بالتدرب على تصريف الأفعال في المضارع البسيط مع ضمائر المفرد الغائب، خاصة الأفعال التي تنتهي بـ 'o' حيث تُضاف 'es'."
+    },
+    {
+        id: 10, level: "A1",
+        question: "I have ___ apple.",
+        options: ["a", "an", "the", "two"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة أدوات النكرة 'a' و 'an' حيث تُستخدم 'an' قبل الكلمات التي تبدأ بحرف صوتي (a, e, i, o, u)."
+    },
+    {
+        id: 11, level: "A1",
+        question: "My brother ___ a big house.",
+        options: ["have", "has", "having", "had"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة استخدام 'has' مع ضمائر المفرد الغائب (he, she, it) بدلاً من 'have' في زمن المضارع البسيط."
+    },
+    {
+        id: 12, level: "A1",
+        question: "They ___ very happy yesterday.",
+        options: ["is", "are", "was", "were"],
+        correctAnswerIndex: 3,
+        pedagogicalTip: "يُنصح بمراجعة تصريفات فعل الكينونة في الماضي البسيط، خاصة استخدام 'were' مع we و they و 'was' مع I و he و she و it."
+    },
+    // ---- A2 QUESTIONS (13-24) ----
+    {
+        id: 13, level: "A2",
+        question: "She ___ to the cinema last night.",
+        options: ["go", "goes", "went", "going"],
+        correctAnswerIndex: 2,
+        pedagogicalTip: "يُنصح بمراجعة الأفعال الشاذة في الماضي البسيط (irregular past verbs) والتدرب على تحويل الأفعال من المضارع إلى الماضي."
+    },
+    {
+        id: 14, level: "A2",
+        question: "I ___ never been to London.",
+        options: ["have", "has", "am", "did"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة زمن المضارع التام (Present Perfect) وتكوينه باستخدام have/has + التصريف الثالث للفعل."
+    },
+    {
+        id: 15, level: "A2",
+        question: "He is ___ than his brother.",
+        options: ["tall", "taller", "tallest", "more tall"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة صيغ المقارنة للصفات القصيرة بإضافة '-er' ومع 'than'، وتجنب استخدام 'more' مع الصفات القصيرة."
+    },
+    {
+        id: 16, level: "A2",
+        question: "If it rains, I ___ stay at home.",
+        options: ["would", "will", "am", "could"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة الجملة الشرطية من النوع الأول (First Conditional) وتكوينها: If + present simple, will + infinitive."
+    },
+    {
+        id: 17, level: "A2",
+        question: "She can ___ three languages.",
+        options: ["speaks", "speaking", "speak", "to speak"],
+        correctAnswerIndex: 2,
+        pedagogicalTip: "يُنصح بمراجعة أن الأفعال الناقصة (modal verbs) مثل can و must و should يتبعها الفعل في المصدر مباشرة بدون 'to'."
+    },
+    {
+        id: 18, level: "A2",
+        question: "We ___ watching TV when the phone rang.",
+        options: ["was", "were", "are", "have"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة زمن الماضي المستمر (Past Continuous) واستخدامه مع 'when' لوصف حدث كان مستمراً عند وقوع حدث آخر."
+    },
+    {
+        id: 19, level: "A2",
+        question: "I ___ my homework yet.",
+        options: ["didn't finish", "haven't finished", "don't finish", "wasn't finishing"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة استخدام 'yet' مع زمن المضارع التام في الجمل المنفية، وتكوين النفي باستخدام haven't/hasn't + التصريف الثالث."
+    },
+    {
+        id: 20, level: "A2",
+        question: "This is the ___ book I've ever read.",
+        options: ["more interesting", "most interesting", "interestinger", "interesting"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة صيغة التفضيل (superlative) للصفات الطويلة باستخدام 'the most' قبل الصفة."
+    },
+    {
+        id: 21, level: "A2",
+        question: "She asked me where I ___.",
+        options: ["live", "lived", "living", "lives"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة الكلام المنقول (Reported Speech) وكيفية تحويل الأزمنة عند النقل من الكلام المباشر إلى غير المباشر."
+    },
+    {
+        id: 22, level: "A2",
+        question: "You ___ smoke in the hospital.",
+        options: ["mustn't", "don't have to", "shouldn't to", "haven't to"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة الفرق بين 'mustn't' (ممنوع) و 'don't have to' (غير مطلوب)، واستخدامهما بشكل صحيح في السياق."
+    },
+    {
+        id: 23, level: "A2",
+        question: "I ___ breakfast at 7 o'clock every morning.",
+        options: ["have", "having", "am having", "had"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة استخدام المضارع البسيط للعادات والروتين اليومي مع التعبيرات الزمنية مثل every morning و always و usually."
+    },
+    {
+        id: 24, level: "A2",
+        question: "He enjoys ___ music in his free time.",
+        options: ["listen", "to listen", "listening", "listened"],
+        correctAnswerIndex: 2,
+        pedagogicalTip: "يُنصح بمراجعة الأفعال التي يتبعها gerund (الفعل + ing) مثل enjoy و avoid و finish و mind."
+    },
+    // ---- B1 QUESTIONS (25-36) ----
+    {
+        id: 25, level: "B1",
+        question: "I wish I ___ more time to study.",
+        options: ["have", "had", "having", "will have"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة 'I wish' للتعبير عن الأمنيات في الحاضر واستخدام الماضي البسيط بعدها."
+    },
+    {
+        id: 26, level: "B1",
+        question: "The letter ___ by my secretary yesterday.",
+        options: ["typed", "was typed", "is typed", "has typed"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة المبني للمجهول في الماضي البسيط (was/were + التصريف الثالث) والتمييز بينه وبين المبني للمعلوم."
+    },
+    {
+        id: 27, level: "B1",
+        question: "She told me that she ___ the following day.",
+        options: ["will leave", "would leave", "leaves", "leaving"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة تحويل الأزمنة في الكلام المنقول، خاصة تحويل 'will' إلى 'would' عند النقل."
+    },
+    {
+        id: 28, level: "B1",
+        question: "I'm looking forward ___ from you soon.",
+        options: ["to hear", "to hearing", "hearing", "hear"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة أن التعبير 'look forward to' يتبعه gerund (الفعل + ing) لأن 'to' هنا حرف جر وليس جزءاً من المصدر."
+    },
+    {
+        id: 29, level: "B1",
+        question: "If I ___ you, I would apologize.",
+        options: ["am", "was", "were", "be"],
+        correctAnswerIndex: 2,
+        pedagogicalTip: "يُنصح بمراجعة الجملة الشرطية من النوع الثاني (Second Conditional) واستخدام 'were' مع جميع الضمائر في جملة if."
+    },
+    {
+        id: 30, level: "B1",
+        question: "He ___ be at home. I saw him at the mall.",
+        options: ["mustn't", "can't", "shouldn't", "might not"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة الاستخدام الاستنتاجي للأفعال الناقصة، خاصة 'can't' للتعبير عن الاستحالة المنطقية."
+    },
+    {
+        id: 31, level: "B1",
+        question: "The movie was ___ boring that I fell asleep.",
+        options: ["so", "such", "very", "too"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة الفرق بين 'so' و 'such' في التوكيد: so + adjective, such + a/an + adjective + noun."
+    },
+    {
+        id: 32, level: "B1",
+        question: "She has been working here ___ 2019.",
+        options: ["for", "since", "from", "during"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة الفرق بين 'since' (تُستخدم مع نقطة زمنية محددة) و 'for' (تُستخدم مع مدة زمنية) في الأزمنة التامة."
+    },
+    {
+        id: 33, level: "B1",
+        question: "By the time we arrived, the movie ___.",
+        options: ["started", "had started", "has started", "was starting"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة زمن الماضي التام (Past Perfect) واستخدامه للتعبير عن حدث وقع قبل حدث آخر في الماضي."
+    },
+    {
+        id: 34, level: "B1",
+        question: "Neither the teacher ___ the students were present.",
+        options: ["or", "nor", "and", "but"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة الأزواج المترابطة (correlative conjunctions) خاصة 'neither...nor' و 'either...or' واستخدامها الصحيح."
+    },
+    {
+        id: 35, level: "B1",
+        question: "I'd rather you ___ smoking.",
+        options: ["stop", "stopped", "stopping", "to stop"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة 'would rather' مع فاعل مختلف حيث يُستخدم الماضي البسيط للتعبير عن تفضيل فعل شخص آخر."
+    },
+    {
+        id: 36, level: "B1",
+        question: "It's high time we ___ a decision.",
+        options: ["make", "made", "making", "have made"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة 'It's high time' التي يتبعها الماضي البسيط للتعبير عن أن شيئاً كان يجب أن يحدث من قبل."
+    },
+    // ---- B2 QUESTIONS (37-48) ----
+    {
+        id: 37, level: "B2",
+        question: "Hardly ___ entered the room when the phone rang.",
+        options: ["I had", "had I", "did I", "I did"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة القلب (inversion) مع أدوات التقييد مثل hardly و scarcely و no sooner التي تتطلب قلب الفاعل والفعل المساعد."
+    },
+    {
+        id: 38, level: "B2",
+        question: "The project needs ___ by Friday.",
+        options: ["to complete", "completing", "completed", "being completed"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة أن الفعل 'need' يمكن أن يتبعه gerund بصيغة مفعولية (need doing = need to be done)."
+    },
+    {
+        id: 39, level: "B2",
+        question: "Not until she apologized ___ forgive her.",
+        options: ["I could", "could I", "I was able", "was I able"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة القلب (inversion) مع 'not until' في بداية الجملة، حيث يتم قلب الفاعل والفعل المساعد."
+    },
+    {
+        id: 40, level: "B2",
+        question: "I regret ___ you that your application has been rejected.",
+        options: ["telling", "to tell", "tell", "told"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة الفرق بين 'regret + gerund' (الندم على فعل ماضٍ) و 'regret + to infinitive' (الأسف عن إبلاغ خبر سيء الآن)."
+    },
+    {
+        id: 41, level: "B2",
+        question: "The company is believed ___ over 200 employees.",
+        options: ["having", "to have", "having had", "to having"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة التراكيب المبنية للمجهول مع 'believe' وتكوينها: subject + is believed + to infinitive."
+    },
+    {
+        id: 42, level: "B2",
+        question: "She speaks English as though she ___ a native speaker.",
+        options: ["is", "was", "were", "been"],
+        correctAnswerIndex: 2,
+        pedagogicalTip: "يُنصح بمراجعة استخدام 'as though / as if' مع الماضي التام أو البسيط للتعبير عن موقف افتراضي غير حقيقي."
+    },
+    {
+        id: 43, level: "B2",
+        question: "No sooner ___ the station than the train left.",
+        options: ["I reached", "had I reached", "I had reached", "did I reach"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة 'no sooner...than' واستخدام القلب (inversion) مع الماضي التام."
+    },
+    {
+        id: 44, level: "B2",
+        question: "Had I known about the delay, I ___ later.",
+        options: ["would come", "will have come", "would have come", "had come"],
+        correctAnswerIndex: 2,
+        pedagogicalTip: "يُنصح بمراجعة الجملة الشرطية من النوع الثالث (Third Conditional) وتكوينها مع القلب: Had + subject + V3, would have + V3."
+    },
+    {
+        id: 45, level: "B2",
+        question: "The meeting has been put ___ until next week.",
+        options: ["up", "off", "out", "away"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة الأفعال المركبة (phrasal verbs) الشائعة، خاصة 'put off' التي تعني التأجيل."
+    },
+    {
+        id: 46, level: "B2",
+        question: "Despite ___ tired, he continued working.",
+        options: ["he was", "of being", "being", "be"],
+        correctAnswerIndex: 2,
+        pedagogicalTip: "يُنصح بمراجعة أن 'despite' و 'in spite of' يتبعهما اسم أو gerund مباشرة بدون 'of' في حالة despite."
+    },
+    {
+        id: 47, level: "B2",
+        question: "She suggested that he ___ a doctor.",
+        options: ["sees", "see", "saw", "seeing"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة صيغة subjunctive مع أفعال مثل suggest و recommend و insist حيث يُستخدم الفعل في المصدر بدون 'to'."
+    },
+    {
+        id: 48, level: "B2",
+        question: "Only after the exam ___ how difficult it was.",
+        options: ["I realized", "did I realize", "I did realize", "realized I"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة القلب (inversion) مع 'only after / only when' في بداية الجملة."
+    },
+    // ---- C1 QUESTIONS (49-60) ----
+    {
+        id: 49, level: "C1",
+        question: "The proposal was met with considerable ___ from the board.",
+        options: ["objection", "object", "objecting", "objective"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة تحويلات الكلمات (word formation) والتمييز بين الاسم والفعل والصفة، خاصة في السياقات الأكاديمية والرسمية."
+    },
+    {
+        id: 50, level: "C1",
+        question: "Scarcely ___ the building when the alarm went off.",
+        options: ["had we entered", "we had entered", "we entered", "did we enter"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة قاعدة القلب (inversion) مع 'scarcely/hardly...when' واستخدام الماضي التام مع القلب."
+    },
+    {
+        id: 51, level: "C1",
+        question: "The evidence is far from ___.",
+        options: ["conclusive", "concluded", "concluding", "conclusion"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة تكوين الصفات من الأفعال باستخدام اللواحق المناسبة مثل '-ive' و '-al' و '-ous' والتمييز بينها."
+    },
+    {
+        id: 52, level: "C1",
+        question: "It is imperative that every student ___ the deadline.",
+        options: ["meets", "meet", "meeting", "met"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة صيغة subjunctive بعد الصفات الدالة على الأهمية مثل imperative و essential و vital."
+    },
+    {
+        id: 53, level: "C1",
+        question: "She was on the ___ of tears when she heard the news.",
+        options: ["edge", "verge", "border", "brink"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة التراكيب الثابتة (fixed collocations) مثل 'on the verge of' والتمييز بين المرادفات المتقاربة في الاستخدام."
+    },
+    {
+        id: 54, level: "C1",
+        question: "The government has implemented a number of measures aimed at ___ unemployment.",
+        options: ["curbing", "curbing at", "curb", "curbed"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة الأفعال المركبة والمتقدمة وتراكيبها مثل 'aim at + gerund' والتركيز على المفردات الأكاديمية المتقدمة."
+    },
+    {
+        id: 55, level: "C1",
+        question: "Were it not for his dedication, the project ___ a failure.",
+        options: ["would be", "would have been", "had been", "will be"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة الجمل الشرطية المختلطة (Mixed Conditionals) وتراكيب القلب الشرطي المتقدمة مثل 'Were it not for...'."
+    },
+    {
+        id: 56, level: "C1",
+        question: "He has a remarkable ___ for learning languages.",
+        options: ["aptitude", "attitude", "altitude", "amplitude"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة الكلمات المتشابهة شكلاً والمختلفة معنى (confusable words) والتدرب على استخدامها في السياق الصحيح."
+    },
+    {
+        id: 57, level: "C1",
+        question: "The findings are ___ with previous research in this field.",
+        options: ["consistence", "consistent", "consistently", "consisting"],
+        correctAnswerIndex: 1,
+        pedagogicalTip: "يُنصح بمراجعة تكوين الكلمات (word formation) وتحويلات consist إلى consistent و consistency واستخدامها في الجمل الأكاديمية."
+    },
+    {
+        id: 58, level: "C1",
+        question: "Notwithstanding the difficulties, they managed to complete the project ___.",
+        options: ["on time", "in time", "at time", "by time"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة التعبيرات الزمنية المتقدمة والفروق الدقيقة بين 'on time' (في الموعد المحدد) و 'in time' (قبل فوات الأوان)."
+    },
+    {
+        id: 59, level: "C1",
+        question: "The director's decision was nothing short of ___.",
+        options: ["revolutionary", "revolution", "revolutionize", "revolutionarily"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة التعبير 'nothing short of' الذي يتبعه اسم أو صفة، والتدرب على تحويلات الكلمات بين الأسماء والصفات والأفعال."
+    },
+    {
+        id: 60, level: "C1",
+        question: "The committee came ___ with a comprehensive solution to the crisis.",
+        options: ["up", "across", "into", "over"],
+        correctAnswerIndex: 0,
+        pedagogicalTip: "يُنصح بمراجعة الأفعال المركبة المتقدمة مثل 'come up with' (يبتكر / يقترح) والتدرب على استخدامها في السياقات الأكاديمية والمهنية."
+    }
+];
+
+// ===================== GLOBAL STATE =====================
+const QUESTIONS_PER_PAGE = 10;
+const TOTAL_PAGES = Math.ceil(questions.length / QUESTIONS_PER_PAGE);
+let currentPage = 0;
+let studentName = '';
+let userAnswers = {};
+
+// ===================== INITIALIZATION =====================
+function init() {
+    loadProgress();
+    if (localStorage.getItem('ept_submitted') === 'true') {
+        showResultsScreen();
+        return;
+    }
+    if (localStorage.getItem('ept_name')) {
+        studentName = localStorage.getItem('ept_name');
+        document.getElementById('welcome-screen').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'block';
+        renderQuestions();
+        renderPageDots();
+        updateUI();
+    }
+}
+
+function loadProgress() {
+    const saved = localStorage.getItem('ept_answers');
+    if (saved) {
+        userAnswers = JSON.parse(saved);
+    }
+    const savedPage = localStorage.getItem('ept_page');
+    if (savedPage) {
+        currentPage = parseInt(savedPage);
+    }
+    const savedName = localStorage.getItem('ept_name');
+    if (savedName) {
+        studentName = savedName;
+    }
+}
+
+function saveProgress() {
+    localStorage.setItem('ept_answers', JSON.stringify(userAnswers));
+    localStorage.setItem('ept_page', currentPage.toString());
+    localStorage.setItem('ept_name', studentName);
+}
+
+// ===================== WELCOME / START =====================
+function startQuiz() {
+    const nameInput = document.getElementById('student-name').value.trim();
+    if (!nameInput) {
+        document.getElementById('student-name').style.borderColor = '#e74c3c';
+        document.getElementById('student-name').style.animation = 'none';
+        setTimeout(() => {
+            document.getElementById('student-name').style.animation = '';
+        }, 10);
+        document.getElementById('student-name').placeholder = 'Please enter your name to continue...';
+        return;
+    }
+    studentName = nameInput;
+    localStorage.setItem('ept_name', studentName);
+    document.getElementById('welcome-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    renderQuestions();
+    renderPageDots();
+    updateUI();
+    window.scrollTo(0, 0);
+}
+
+// ===================== RENDERING =====================
+function renderQuestions() {
+    const container = document.getElementById('questions-container');
+    const start = currentPage * QUESTIONS_PER_PAGE;
+    const end = Math.min(start + QUESTIONS_PER_PAGE, questions.length);
+    let html = '';
+
+    for (let i = start; i < end; i++) {
+        const q = questions[i];
+        const isAnswered = userAnswers[q.id] !== undefined;
+        const letters = ['A', 'B', 'C', 'D'];
+
+        html += `
+        <div class="question-card ${isAnswered ? 'answered' : ''}" id="q-card-${q.id}">
+            <span class="question-badge badge-${q.level.toLowerCase()}">${q.level}</span>
+            <div class="question-number">Question ${q.id} of 60</div>
+            <div class="question-text">${q.question}</div>
+            <div class="options-list">
+                ${q.options.map((opt, idx) => `
+                    <div class="option-item">
+                        <input type="radio" name="q${q.id}" id="q${q.id}_${idx}" value="${idx}" 
+                            ${userAnswers[q.id] === idx ? 'checked' : ''} 
+                            onchange="selectAnswer(${q.id}, ${idx})">
+                        <label class="option-label" for="q${q.id}_${idx}">
+                            <span class="radio-circle"></span>
+                            <span class="letter-circle">${letters[idx]}</span>
+                            <span>${opt}</span>
+                        </label>
+                    </div>
+                `).join('')}
+            </div>
+        </div>`;
+    }
+
+    container.innerHTML = html;
+}
+
+function renderPageDots() {
+    const dotsContainer = document.getElementById('page-dots');
+    let html = '';
+    for (let i = 0; i < TOTAL_PAGES; i++) {
+        let cls = 'page-dot';
+        if (i === currentPage) cls += ' active';
+        if (i < currentPage) cls += ' completed';
+        html += `<button class="${cls}" onclick="goToPage(${i})"></button>`;
+    }
+    dotsContainer.innerHTML = html;
+}
+
+function updateUI() {
+    // Progress
+    const progress = ((currentPage + 1) / TOTAL_PAGES) * 100;
+    document.getElementById('progress-fill').style.width = progress + '%';
+    document.getElementById('progress-text').textContent = `Page ${currentPage + 1} of ${TOTAL_PAGES}`;
+
+    // Navigation
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+
+    prevBtn.style.visibility = currentPage === 0 ? 'hidden' : 'visible';
+
+    if (currentPage === TOTAL_PAGES - 1) {
+        nextBtn.style.display = 'none';
+        submitBtn.style.display = 'inline-flex';
+    } else {
+        nextBtn.style.display = 'inline-flex';
+        submitBtn.style.display = 'none';
+    }
+
+    // Answered count
+    const answeredCount = Object.keys(userAnswers).length;
+    document.getElementById('answered-count').textContent = `${answeredCount} / 60 answered`;
+}
+
+// ===================== INTERACTIONS =====================
+function selectAnswer(questionId, optionIndex) {
+    userAnswers[questionId] = optionIndex;
+    saveProgress();
+
+    const card = document.getElementById(`q-card-${questionId}`);
+    if (card) card.classList.add('answered');
+
+    const answeredCount = Object.keys(userAnswers).length;
+    document.getElementById('answered-count').textContent = `${answeredCount} / 60 answered`;
+}
+
+function nextPage() {
+    if (currentPage < TOTAL_PAGES - 1) {
+        currentPage++;
+        saveProgress();
+        renderQuestions();
+        renderPageDots();
+        updateUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+function prevPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        saveProgress();
+        renderQuestions();
+        renderPageDots();
+        updateUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+function goToPage(page) {
+    currentPage = page;
+    saveProgress();
+    renderQuestions();
+    renderPageDots();
+    updateUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===================== SUBMISSION =====================
+function showConfirm() {
+    const answered = Object.keys(userAnswers).length;
+    const unanswered = 60 - answered;
+    let text = '';
+    if (unanswered > 0) {
+        text = `You have answered ${answered} out of 60 questions. ${unanswered} question${unanswered > 1 ? 's are' : ' is'} still unanswered. Are you sure you want to submit? This action cannot be undone.`;
+    } else {
+        text = `You have answered all 60 questions. Are you sure you want to submit? This action cannot be undone.`;
+    }
+    document.getElementById('confirm-text').textContent = text;
+    document.getElementById('confirm-modal').classList.add('show');
+}
+
+function hideConfirm() {
+    document.getElementById('confirm-modal').classList.remove('show');
+}
+
+function submitQuiz() {
+    hideConfirm();
+    document.getElementById('loading-overlay').classList.add('show');
+
+    setTimeout(() => {
+        localStorage.setItem('ept_submitted', 'true');
+        document.getElementById('loading-overlay').classList.remove('show');
+        document.getElementById('quiz-screen').style.display = 'none';
+        showResultsScreen();
+    }, 2000);
+}
+
+// ===================== RESULTS =====================
+function showResultsScreen() {
+    document.getElementById('welcome-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'none';
+    document.getElementById('results-screen').style.display = 'block';
+
+    // Calculate score
+    let score = 0;
+    const wrongQuestions = [];
+
+    questions.forEach(q => {
+        if (userAnswers[q.id] === q.correctAnswerIndex) {
+            score += 10;
+        } else {
+            wrongQuestions.push(q);
+        }
+    });
+
+    // Set name
+    document.getElementById('result-name').textContent = studentName || 'Student';
+
+    // Animate score
+    animateScore(score);
+
+    // Build advice
+    buildAdvice(wrongQuestions);
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function animateScore(target) {
+    const el = document.getElementById('result-score');
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const interval = setInterval(() => {
+        current += step;
+        if (current >= target) {
+            current = target;
+            clearInterval(interval);
+        }
+        el.textContent = current;
+    }, 30);
+}
+
+function buildAdvice(wrongQuestions) {
+    const container = document.getElementById('advice-container');
+
+    if (wrongQuestions.length === 0) {
+        container.innerHTML = `
+            <div class="advice-item" style="text-align:center; padding: 30px 0;">
+                <div class="advice-item-text" style="text-align:center;">
+                    🎉 أداء استثنائي! لم يتم رصد أي مناطق تحتاج إلى تطوير. ننصحك بالاستمرار في ممارسة اللغة الإنجليزية من خلال القراءة المتقدمة والكتابة الأكاديمية للحفاظ على مستواك المتميز.
+                </div>
+            </div>`;
+        return;
+    }
+
+    let html = '';
+    let adviceIndex = 1;
+
+    wrongQuestions.forEach(q => {
+        html += `
+        <div class="advice-item">
+            <div class="advice-item-header">
+                <span class="advice-num">${adviceIndex}</span>
+                <span class="question-badge badge-${q.level.toLowerCase()}" style="margin-bottom:0;">${q.level}</span>
+            </div>
+            <div class="advice-item-text">${q.pedagogicalTip}</div>
+        </div>`;
+        adviceIndex++;
+    });
+
+    container.innerHTML = html;
+}
+
+// ===================== ENTRY POINT =====================
+document.addEventListener('DOMContentLoaded', init);
+
+// Enter key on name input
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && document.getElementById('welcome-screen').style.display !== 'none') {
+        startQuiz();
+    }
+});
+</script>
+</body>
+</html>
